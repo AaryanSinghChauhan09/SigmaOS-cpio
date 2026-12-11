@@ -11,28 +11,22 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** Rust crate — 2 source file(s), ~576 LOC
 - **Language:** rust · **Maturity:** Scaffold
 - **Tests:** `tests/` present · **CI workflows:** 2
-- **Last commit:** Refresh AI-AGENT-STATUS.md (2026-12-09)
-- **Working tree:** 3 uncommitted change(s)
+- **Last commit:** chore: scaffold SigmaOS-cpio component (2026-12-09)
+- **Working tree:** 6 uncommitted change(s)
 
 ## Connection status
 
 - **Origin:** https://github.com/AaryanSinghChauhan09/SigmaOS-cpio.git
 - **Unpushed commits:** 0
 - **Registry:** declared in COMPONENTS.toml
-- **Interconnect:** **MISSING** `tools-sigmaos.sh`
+- **Interconnect:** `tools-sigmaos.sh` present
 - **Provides:** component
 - **Depends on:** —
 
 ## AI agent rules for future development
 
-Inspired by: GNU cpio (Debian), newc format
-- Study the named open-source counterpart(s) for interface,
-  edge-case, and packaging conventions; adopt what fits SigmaOS
-  identity and record deliberate divergences in the wiki.
-- Debian counterpart: follow Debian packaging and policy
-  conventions where applicable — maintainer-script ordering
-  (preinst/postinst/prerm/postrm), conffile handling,
-  menu/doc registration, and clean upgrade/downgrade paths.
+SigmaOS engineering baseline: SigmaOS engineering conventions.
+
 Fleet-wide rules (apply to every change in this repo):
 
 - SigmaOS-native code and docs only — no upstream project references;

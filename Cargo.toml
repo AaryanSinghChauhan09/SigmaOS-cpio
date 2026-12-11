@@ -1,13 +1,13 @@
 [package]
-name = "sigmaos_cpio"
+name = "sigmaos-cpio"
 version = "0.1.0"
 edition = "2021"
 rust-version = "1.75"
 authors = ["SigmaOS Contributors"]
-description = "SigmaOS component: SigmaOS-cpio"
+description = "cpio(1)-compatible newc-format archive reader and writer"
 repository = "https://github.com/AaryanSinghChauhan09/SigmaOS-cpio"
 license = "GPL-3.0-or-later"
-keywords = ["sigmaos", "os", "systems"]
+keywords = ["sigmaos", "os", "systems", "cpio", "archive"]
 categories = ["os"]
 publish = false
 
@@ -16,9 +16,12 @@ name = "sigmaos_cpio_lib"
 path = "src/lib.rs"
 crate-type = ["rlib"]
 
+[[bin]]
+name = "cpio"
+path = "src/main.rs"
+
 [dependencies]
 thiserror = "1.0"
-log = "0.4"
 
 [dev-dependencies]
 pretty_assertions = "1.4"
