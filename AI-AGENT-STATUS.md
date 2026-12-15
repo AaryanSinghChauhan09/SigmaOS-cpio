@@ -7,11 +7,11 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## Current working status
 
 - **Component:** SigmaOS-cpio
-- **Description:** cpio(1)-compatible newc-format archive reader and writer
-- **Implementation:** Rust crate — 2 source file(s), ~576 LOC
-- **Language:** rust · **Maturity:** Scaffold
+- **Description:** cpio(1)-compatible archive tool: create/extract/list/copy-pass across newc/crc/odc/bin/tar/ustar/hpodc/hpbin formats
+- **Implementation:** Rust crate — 3 source file(s), ~6822 LOC
+- **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 2
-- **Last commit:** docs: add current working and connection status (2026-12-12)
+- **Last commit:** feat: implement full GNU cpio 2.15-compatible archive engine (2026-12-15)
 - **Working tree:** clean
 
 ## Connection status
@@ -20,7 +20,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Unpushed commits:** 0
 - **Registry:** declared in COMPONENTS.toml
 - **Interconnect:** `tools-sigmaos.sh` present
-- **Provides:** component
+- **Provides:** cpio, sigmaos-cpio
 - **Depends on:** —
 
 ## AI agent rules for future development
