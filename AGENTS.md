@@ -21,4 +21,24 @@ cargo fmt --check
 
 ## Component notes
 
-- cpio(1)-compatible newc-format archive reader and writer
+- Faithful port of GNU cpio 2.15: copy-out (`-o`), copy-in (`-i`),
+  copy-pass (`-p`), list (`-t`) across all 8 formats — newc, crc,
+  odc, bin, tar, ustar, hpodc, hpbin — with autodetect on read.
+- Full option surface: patterns (`-E`, operands, `-f` nonmatching),
+  `-r` rename (tty + batch file), `-R` owner specs, `-W` warnings,
+  sparse (`-S`), device-independent (`-a`), only-verify-crc, `--null`,
+  `-D` directory, `-B`/`-C`/`--block-size`, `-M` media messages,
+  `--rsh-command`/`USER@HOST:` remote forms, hardlink deferrals,
+  delayed setstat, symlink placeholders, inode renumbering.
+- `src/lib.rs` is the engine (tape-buffered I/O, format readers/
+  writers, copy drivers); `src/main.rs` is the CLI with an argp-style
+  parser matching GNU argp semantics (exit 64 on parse errors).
+- libc-dependent semantics (statx fd probing, ctime_r, chown/mknod/
+  utimensat, user/group lookup) are isolated in `src/ffi.rs` — the
+  only module containing `unsafe`.
+- Fidelity target: byte-identical observable behaviour vs the
+  reference `cpio` (verified by differential testing on synthetic
+  corpora: archives, listings, diagnostics, exit codes).
+- errno note: `std::fs` metadata failures poison errno via the statx
+  probe; capture `raw_os_error()` at the failure site and pass it to
+  `ffi::set_errno_override` before `ffi::errno()` reads.

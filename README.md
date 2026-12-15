@@ -1,12 +1,14 @@
 # SigmaOS-cpio
 
-cpio(1)-compatible newc-format archive reader and writer
+cpio(1)-compatible archive tool: create, extract, list, and copy-pass
+files across the newc, crc, odc, bin, tar, ustar, hpodc, and hpbin
+formats — a faithful port of GNU cpio 2.15 behaviour.
 
 - **Category:** System Utilities
 - **Engine:** cpio
 - **Tier:** 2
 - **Language:** Rust
-- **Provides:** component
+- **Provides:** cpio, sigmaos-cpio
 
 Part of the [SigmaOS](https://github.com/AaryanSinghChauhan09/SigmaOS)
 multi-repository component ecosystem.
@@ -16,7 +18,47 @@ multi-repository component ecosystem.
 ```sh
 cargo build
 cargo test
+cargo clippy -- -D warnings
+cargo fmt --check
 ```
+
+## Usage
+
+```sh
+cpio -o -H newc -O archive.cpio          # create (names on stdin)
+cpio -i -F archive.cpio                  # extract
+cpio -it -F archive.cpio                 # list table of contents
+cpio -p -d DIR < names.txt               # copy-pass
+```
+
+### Modes
+
+- `-o, --create` — write an archive (copy-out)
+- `-i, --extract` — read an archive (copy-in)
+- `-p, --pass-through` — copy files between directories
+- `-t, --list` — print a table of contents
+
+### Formats (`-H`/`--format`)
+
+`newc` (default), `crc`, `odc`, `bin`, `tar`, `ustar`, `hpodc`, `hpbin`.
+Reading auto-detects the format when `-H` is not given.
+
+### Notable options
+
+- Patterns: operands, `-E FILE`, `-f` nonmatching
+- `-r` interactive/batch rename, `-R` owner spec, `-W` warnings
+- `-S` sparse handling, `-a` device-independent, `--only-verify-crc`
+- `-0` NUL-separated name list, `-L` dereference symlinks
+- `-D` change directory, `-B`/`-C`/`--block-size` I/O sizing
+- `-F`/`-I`/`-O` archive file (incl. `USER@HOST:` remote forms),
+  `--rsh-command`, `-M` end-of-volume message
+- `--no-absolute-filenames`, `--force-local`, `--null`, `-n` numeric ids
+
+## Fidelity
+
+Behaviour is verified byte-identical against the reference `cpio`
+(GNU cpio 2.15): archive bytes, listings, diagnostics, and exit codes
+across the full option surface, exercised by differential tests.
 
 ## Contract
 

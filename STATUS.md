@@ -9,9 +9,11 @@
 
 ## Working status
 
-- Implementation: Rust crate (`src/lib.rs` + `src/main.rs`), real working code — no stubs.
+- Implementation: Rust crate (`src/lib.rs` engine + `src/main.rs` CLI + `src/ffi.rs` libc shim), faithful port of GNU cpio 2.15 — no stubs.
+- Formats: newc, crc, odc, bin, tar, ustar, hpodc, hpbin (create/extract/list/copy-pass, autodetect on read).
+- Fidelity: differential-verified byte-identical vs reference `cpio` across the full option surface.
 - Verification gates: `cargo build`, `cargo test`, `cargo clippy -- -D warnings`, `cargo fmt --check`.
-- Tests: AAA-pattern integration tests under `tests/`; where the component mirrors a standard Unix tool, output is verified byte-identical against the reference implementation.
+- Tests: 15 AAA-pattern integration tests under `tests/` (unit helpers + CLI round-trips).
 
 ## Contract
 

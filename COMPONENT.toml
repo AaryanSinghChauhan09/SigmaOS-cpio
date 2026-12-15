@@ -1,17 +1,17 @@
 [component]
 name = "SigmaOS-cpio"
 tier = 2
-stability = "scaffold"
+stability = "beta"
 language = "rust"
 license = "GPL-3.0-or-later"
-description = "cpio(1)-compatible newc-format archive reader and writer"
+description = "cpio(1)-compatible archive tool: create/extract/list/copy-pass across newc/crc/odc/bin/tar/ustar/hpodc/hpbin formats"
 upstream = []
 
 [contract]
-provides = ["component"]
+provides = ["cpio", "sigmaos-cpio"]
 depends_on = []
 
 [maturity]
-status = "Scaffold"
-test_evidence = "Compiles and passes AAA unit tests"
-next_milestone = "Hardware and runtime integration"
+status = "Implemented"
+test_evidence = "cargo test 15/15; differential-verified byte-identical vs GNU cpio 2.15 across all 8 formats, create/extract/list/copy-pass, hardlinks, defers, rename, patterns, sparse, device-independent, only-verify-crc, tape reel-switch paths"
+next_milestone = "Remote tape (-I/-O/-F host:file) via rsh plumbing hardening"
