@@ -42,3 +42,7 @@ cargo fmt --check
 - errno note: `std::fs` metadata failures poison errno via the statx
   probe; capture `raw_os_error()` at the failure site and pass it to
   `ffi::set_errno_override` before `ffi::errno()` reads.
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-cpio-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
