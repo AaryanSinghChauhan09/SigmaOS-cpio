@@ -1,6 +1,6 @@
 ---
 name: sigmaos-cpio-maintenance
-description: Maintain SigmaOS-cpio (system): cpio(1)-compatible archive tool: create/extract/list/copy-pass across newc/crc/odc/bin/tar/ustar/hpodc/hpbin formats
+description: "Maintain SigmaOS-cpio (system): cpio(1)-compatible archive tool: create/extract/list/copy-pass across newc/crc/odc/bin/tar/ustar/hpodc/hpbin formats"
 ---
 
 # SigmaOS-cpio Maintenance & Parity Skill
