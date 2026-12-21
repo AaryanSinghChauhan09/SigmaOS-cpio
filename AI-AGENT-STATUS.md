@@ -8,10 +8,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-cpio
 - **Description:** cpio(1)-compatible archive tool: create/extract/list/copy-pass across newc/crc/odc/bin/tar/ustar/hpodc/hpbin formats
-- **Implementation:** Rust crate — 3 source file(s), ~6822 LOC
+- **Implementation:** Rust — 4 source file(s), ~7095 LOC + 1 shell script(s), ~4 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 2
-- **Last commit:** docs: sync AGENTS.md skills and add missing wiki Home.md (2026-12-20)
+- **Last commit:** docs(skill): fill maintenance status fields from STATUS.md (2026-12-21)
 - **Working tree:** clean
 
 ## Connection status
