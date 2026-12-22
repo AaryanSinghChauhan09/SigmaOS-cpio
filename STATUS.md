@@ -17,7 +17,7 @@
 
 ## Contract
 
-- Provides:  component
+- Provides:  `cpio`, `sigmaos-cpio`
 - Depends on:  
 - Interconnect hook: `tools-sigmaos.sh`
 
