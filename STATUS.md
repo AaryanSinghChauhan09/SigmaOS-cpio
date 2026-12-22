@@ -3,7 +3,7 @@
 ## Component
 
 - **Name:** SigmaOS-cpio
-- **Description:** cpio(1)-compatible newc-format archive reader and writer
+- **Description:** cpio(1)-compatible archive tool: create/extract/list/copy-pass across newc/crc/odc/bin/tar/ustar/hpodc/hpbin formats
 - **Manifest:** `COMPONENT.toml`
 - **Agent rules:** `AGENTS.md`
 
