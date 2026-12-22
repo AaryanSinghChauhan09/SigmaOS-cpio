@@ -6,7 +6,7 @@ cpio(1)-compatible archive tool: create/extract/list/copy-pass across newc/crc/o
 
 SigmaOS-cpio is a SigmaOS component. **Language:** rust · **Tier:** 2 · **Stability:** beta
 
-**Provides:** `cpio` `sigmaos-cpio`
+**Provides:** `cpio`, `sigmaos-cpio`
 
 **Depends on:** (none)
 
