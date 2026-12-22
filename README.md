@@ -8,7 +8,7 @@ formats — a faithful port of GNU cpio 2.15 behaviour.
 - **Engine:** cpio
 - **Tier:** 2
 - **Language:** Rust
-- **Provides:** cpio, sigmaos-cpio
+- **Provides:** `cpio`, `sigmaos-cpio`
 
 Part of the [SigmaOS](https://github.com/AaryanSinghChauhan09/SigmaOS)
 multi-repository component ecosystem.
