@@ -2,7 +2,7 @@
 
 cpio(1)-compatible archive tool: create, extract, list, and copy-pass
 files across the newc, crc, odc, bin, tar, ustar, hpodc, and hpbin
-formats — a faithful port of GNU cpio 2.15 behaviour.
+formats — SigmaOS-native cpio 2.15 behaviour.
 
 - **Category:** System Utilities
 - **Engine:** cpio
